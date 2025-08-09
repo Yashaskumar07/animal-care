@@ -48,6 +48,8 @@ export default function NewPetPage() {
       const fileName = `${Date.now()}.${fileExt}`;
       const filePath = `public/${fileName}`;
 
+
+
       const { error } = await supabase.storage
         .from("pet-images")
         .upload(filePath, imageFile);

@@ -11,13 +11,19 @@ export default function TestimonialCard({
   feedback,
   img,
 }: TestimonialCardProps) {
+  // Fallback to a default avatar if no img is provided
+  const imageSrc = img
+    ? `/testimonial/${img}`
+    : "/testimonial/default-avatar.jpg";
+
   return (
     <div className="bg-white p-6 rounded-xl shadow-md max-w-sm mx-auto">
       <div className="relative w-16 h-16 mx-auto mb-4">
         <Image
-          src={img}
+          src={imageSrc}
           alt={name}
           fill
+          sizes="64px"
           className="rounded-full object-cover"
         />
       </div>

@@ -5,19 +5,19 @@ const testimonials = [
     name: "Aditi Sharma",
     feedback:
       "I found my lost puppy through AnimalCare within 2 days. The community is just amazing!",
-    img: "adithi.jpg", // Use a real or placeholder image path
+    img: "adithi.jpg", // only filename now
   },
   {
     name: "Rahul Mehta",
     feedback:
       "The adoption process was so smooth and trustworthy. Highly recommend!",
-    img: "/rahul.jpg",
+    img: "rahul.jpg",
   },
   {
     name: "Sneha Reddy",
     feedback:
       "Thanks to the platform, I learned so much about pet care and found a local vet easily.",
-    img: "/sneha.jpg",
+    img: "bla.jpg",
   },
 ];
 
