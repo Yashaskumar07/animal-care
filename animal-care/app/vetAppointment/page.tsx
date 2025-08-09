@@ -52,7 +52,7 @@ export default function VetAppointmentPage() {
         const result = await res.json();
         setError(result?.error || "Something went wrong. Please try again.");
       }
-    } catch (err) {
+    } catch {
       setError("Network error. Please try again.");
     } finally {
       setLoading(false);
@@ -128,7 +128,9 @@ export default function VetAppointmentPage() {
           type="submit"
           disabled={loading}
           className={`w-full py-2 rounded text-white transition ${
-            loading ? "bg-gray-400 cursor-not-allowed" : "bg-green-600 hover:bg-green-700"
+            loading
+              ? "bg-gray-400 cursor-not-allowed"
+              : "bg-green-600 hover:bg-green-700"
           }`}
         >
           {loading ? "Booking..." : "Book Appointment"}

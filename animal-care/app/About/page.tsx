@@ -1,4 +1,5 @@
 import AnimatedCounter from "@/components/AnimatedCounter";
+import Image from "next/image";
 
 export default function AboutPage() {
   return (
@@ -23,21 +24,26 @@ export default function AboutPage() {
             </p>
           </div>
           <div>
-            <img
-              src="/about/mission.png"
-              alt="Our Mission"
-              className="rounded-xl shadow-md w-full"
-            />
+           <Image
+  src="/about/mission.png"
+  alt="Our Mission"
+  width={600} // adjust based on your design
+  height={400}
+  className="rounded-xl shadow-md w-full h-auto"
+/>
+
           </div>
         </div>
 
         <div className="grid md:grid-cols-2 gap-12 items-center mt-16">
           <div className="order-2 md:order-1">
-            <img
-              src="/about/vision.png"
-              alt="Our Vision"
-              className="rounded-xl shadow-md w-full"
-            />
+          <Image
+  src="/about/vision.png"
+  alt="Our Vision"
+  width={600}
+  height={400}
+  className="rounded-xl shadow-md w-full h-auto"
+/>
           </div>
           <div className="order-1 md:order-2">
             <h2 className="text-3xl font-semibold text-green-700 mb-4">Our Vision</h2>
@@ -89,28 +95,35 @@ export default function AboutPage() {
         </p>
         <div className="flex flex-wrap justify-center gap-8">
           <div className="text-center">
-            <img
-              src="/about/team1.jpg"
-              alt="Founder"
-              className="w-32 h-32 rounded-full mx-auto mb-2 shadow-md"
-            />
+            <Image
+  src="/about/team1.jpg"
+  alt="Founder"
+  width={128}
+  height={128}
+  className="rounded-full mx-auto mb-2 shadow-md"
+/>
+
             <h4 className="font-medium text-green-700">Aisha Mehra</h4>
             <p className="text-sm text-gray-600">Founder & Pet Advocate</p>
           </div>
           <div className="text-center">
-            <img
+            <Image
               src="/about/team2.jpg"
               alt="CTO"
-              className="w-32 h-32 rounded-full mx-auto mb-2 shadow-md"
+              width={128}
+              height={128}
+              className="rounded-full mx-auto mb-2 shadow-md"
             />
             <h4 className="font-medium text-green-700">Rajiv Patel</h4>
             <p className="text-sm text-gray-600">CTO & Lead Developer</p>
           </div>
           <div className="text-center">
-            <img
+            <Image
               src="/about/team3.jpg"
               alt="Vet Advisor"
-              className="w-32 h-32 rounded-full mx-auto mb-2 shadow-md"
+              width={128}
+              height={128}
+              className="rounded-full mx-auto mb-2 shadow-md"
             />
             <h4 className="font-medium text-green-700">Dr. Lina Das</h4>
             <p className="text-sm text-gray-600">Veterinary Advisor</p>

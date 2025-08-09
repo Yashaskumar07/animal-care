@@ -1,4 +1,3 @@
-// components/AnimatedCounter.tsx
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
@@ -28,8 +27,10 @@ export default function AnimatedCounter({ from = 0, to, duration = 2000 }: Props
         }
         setCount(start);
       }, 10);
+
+      return () => clearInterval(interval); // cleanup
     }
-  }, [isInView]);
+  }, [isInView, from, to, duration]); // ✅ added missing dependencies
 
   return (
     <div ref={ref}>

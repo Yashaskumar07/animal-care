@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 interface TestimonialCardProps {
   name: string;
   feedback: string;
@@ -11,11 +13,14 @@ export default function TestimonialCard({
 }: TestimonialCardProps) {
   return (
     <div className="bg-white p-6 rounded-xl shadow-md max-w-sm mx-auto">
-      <img
-        src={img}
-        alt={name}
-        className="w-16 h-16 rounded-full mx-auto mb-4 object-cover"
-      />
+      <div className="relative w-16 h-16 mx-auto mb-4">
+        <Image
+          src={img}
+          alt={name}
+          fill
+          className="rounded-full object-cover"
+        />
+      </div>
       <p className="text-gray-600 italic mb-3">“{feedback}”</p>
       <h4 className="font-semibold text-green-700">{name}</h4>
     </div>

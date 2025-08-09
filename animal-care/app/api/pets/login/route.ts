@@ -24,7 +24,7 @@ export async function POST(req: Request) {
     );
 
     return response;
-  } catch (err) {
-    return NextResponse.json({ error: "Server error" }, { status: 500 });
-  }
+  } catch {
+  return NextResponse.json({ error: "Server error" }, { status: 500 });
+}
 }

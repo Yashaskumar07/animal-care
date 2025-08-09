@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
     console.log("Received appointment data:", body);
 
     // Validate all fields
-    const missingFields = [];
+    const missingFields: string[] = [];
 
     if (!petName?.trim()) missingFields.push("petName");
     if (!ownerName?.trim()) missingFields.push("ownerName");
@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    // Send confirmation emails to owner and doctor
+    // Send confirmation emails
     await sendVetAppointmentEmails(
       email,
       process.env.DOCTOR_EMAIL!,
@@ -65,10 +65,16 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ success: true, appointment }, { status: 201 });
 
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Vet Appointment Error:", error);
+
+    let message = "Failed to book appointment.";
+    if (error instanceof Error) {
+      message = error.message;
+    }
+
     return NextResponse.json(
-      { error: error.message || "Failed to book appointment." },
+      { error: message },
       { status: 500 }
     );
   }

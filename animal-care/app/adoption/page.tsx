@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+import Image from "next/image";
 
 export default function NewPetPage() {
   const router = useRouter();
@@ -42,30 +43,28 @@ export default function NewPetPage() {
 
     let imageUrl = "";
 
-   if (imageFile) {
-  const fileExt = imageFile.name.split(".").pop();
-  const fileName = `${Date.now()}.${fileExt}`;
-  const filePath = `public/${fileName}`; // 👈 optional folder name
+    if (imageFile) {
+      const fileExt = imageFile.name.split(".").pop();
+      const fileName = `${Date.now()}.${fileExt}`;
+      const filePath = `public/${fileName}`;
 
-  const { data, error } = await supabase.storage
-    .from("pet-images") // ✅ matches the new bucket you created
-    .upload(filePath, imageFile);
+      const { error } = await supabase.storage
+        .from("pet-images")
+        .upload(filePath, imageFile);
 
-  if (error) {
-    alert("Image upload failed.");
-    console.error("Supabase Upload Error:", error.message);
-    setUploading(false);
-    return;
-  }
+      if (error) {
+        alert("Image upload failed.");
+        console.error("Supabase Upload Error:", error.message);
+        setUploading(false);
+        return;
+      }
 
- const { data: publicUrlData } = supabase.storage
-  .from("pet-images")
-  .getPublicUrl(filePath);
+      const { data: publicUrlData } = supabase.storage
+        .from("pet-images")
+        .getPublicUrl(filePath);
 
-imageUrl = publicUrlData?.publicUrl || "";
-
-}
-
+      imageUrl = publicUrlData?.publicUrl || "";
+    }
 
     const res = await fetch("/api/pets", {
       method: "POST",
@@ -85,7 +84,9 @@ imageUrl = publicUrlData?.publicUrl || "";
   return (
     <main className="min-h-screen bg-white p-8">
       <div className="max-w-3xl mx-auto bg-gray-100 p-8 rounded-xl shadow">
-        <h1 className="text-3xl font-bold text-gray-800 mb-6">🐶 Add a Pet for Adoption or Report as Lost</h1>
+        <h1 className="text-3xl font-bold text-gray-800 mb-6">
+          🐶 Add a Pet for Adoption or Report as Lost
+        </h1>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Pet Name */}
@@ -139,11 +140,12 @@ imageUrl = publicUrlData?.publicUrl || "";
               className="w-full px-4 py-2 rounded border border-gray-300"
             />
             {imagePreview && (
-              <div className="mt-4">
-                <img
+              <div className="relative mt-4 w-full h-64">
+                <Image
                   src={imagePreview}
                   alt="Preview"
-                  className="w-full h-64 object-cover rounded border"
+                  fill
+                  className="object-cover rounded border"
                 />
               </div>
             )}

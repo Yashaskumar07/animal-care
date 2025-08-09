@@ -4,13 +4,15 @@ export default function AboutUsSection() {
   return (
     <section className="py-20 px-6 max-w-6xl mx-auto text-center">
       <h2 className="text-4xl font-bold text-green-800 mb-4">About PawPal</h2>
-      
+
       <p className="text-lg text-gray-600 mb-6 max-w-3xl mx-auto">
-        PawPal is more than a pet care platform — it’s a compassionate community. We connect lost pets with loving families, encourage adoption, and support responsible pet parenting with trusted resources.
+        PawPal is more than a pet care platform — it&rsquo;s a compassionate
+        community. We connect lost pets with loving families, encourage
+        adoption, and support responsible pet parenting with trusted resources.
       </p>
 
       <p className="italic text-green-700 text-md mb-12">
-        "Every paw deserves a home, every pet parent deserves support."
+        &quot;Every paw deserves a home, every pet parent deserves support.&quot;
       </p>
 
       <div className="flex flex-wrap justify-center gap-10">
