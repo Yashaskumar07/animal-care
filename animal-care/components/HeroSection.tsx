@@ -1,8 +1,10 @@
 "use client";
 
-import { motion } from "framer-motion";
-
-import { Variants } from "framer-motion";
+import { motion, Variants } from "framer-motion";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { useGLTF } from "@react-three/drei";
+import { useRef } from "react";
+import * as THREE from "three";
 
 const containerVariants: Variants = {
   hidden: {
@@ -15,16 +17,47 @@ const containerVariants: Variants = {
     transition: {
       staggerChildren: 0.2,
       duration: 0.6,
-      ease: [0.25, 0.1, 0.25, 1], // ✅ Replace string ease with cubic bezier
+      ease: [0.25, 0.1, 0.25, 1],
     },
   },
 };
-
 
 const childVariants = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0 },
 };
+
+function Butterfly() {
+  // Load butterfly model - place your butterfly.glb in /public folder
+  const gltf = useGLTF("/butterfly.glb");
+
+  // Properly type ref as THREE.Object3D or THREE.Group
+  const meshRef = useRef<THREE.Object3D>(null);
+
+  useFrame(({ clock }) => {
+    if (!meshRef.current) return;
+    const t = clock.getElapsedTime();
+
+    // Animate flying in circular path
+    const radius = 1.5;
+    const speed = 0.5;
+    meshRef.current.position.x = radius * Math.cos(t * speed);
+    meshRef.current.position.z = radius * Math.sin(t * speed);
+    meshRef.current.position.y = 1 + 0.2 * Math.sin(t * speed * 4);
+
+    // Rotate to face movement direction
+    meshRef.current.rotation.y = -t * speed + Math.PI / 2;
+
+    // Flap wings - adjust names to match your model's wing nodes
+    const wingLeft = meshRef.current.getObjectByName("wingLeft");
+    const wingRight = meshRef.current.getObjectByName("wingRight");
+
+    if (wingLeft) wingLeft.rotation.z = Math.sin(t * 15) * 0.5;
+    if (wingRight) wingRight.rotation.z = -Math.sin(t * 15) * 0.5;
+  });
+
+  return <primitive ref={meshRef} object={gltf.scene} scale={0.5} />;
+}
 
 export default function HeroSection() {
   return (
@@ -42,10 +75,7 @@ export default function HeroSection() {
           Caring for Pets, One Paw at a Time
         </motion.h1>
 
-        <motion.p
-          variants={childVariants}
-          className="mt-4 text-gray-700 text-lg"
-        >
+        <motion.p variants={childVariants} className="mt-4 text-gray-700 text-lg">
           Join a compassionate community dedicated to helping animals.
         </motion.p>
 
@@ -60,22 +90,23 @@ export default function HeroSection() {
       </div>
 
       <motion.div
-        className="flex-1 flex justify-center"
+        className="flex-1 flex justify-center relative"
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.8, ease: "easeOut", delay: 0.5 }}
+        style={{ height: 400, width: 400 }}
       >
-        <motion.img
-          src="/hero-pets.png"
-          alt="Happy Pets"
-          className="w-full max-w-sm md:max-w-md lg:max-w-lg object-contain"
-          animate={{ y: [0, -10, 0] }}
-          transition={{
-            duration: 3,
-            repeat: Infinity,
-            ease: [0.42, 0, 0.58, 1] ,
-          }}
-        />
+        {/* Optional floating image */}
+        
+
+        {/* 3D butterfly canvas */}
+        <Canvas camera={{ position: [0, 2, 5], fov: 50 }}>
+          <ambientLight intensity={0.5} />
+          <directionalLight position={[5, 10, 7]} intensity={1} />
+          <Butterfly />
+          {/* Uncomment for debug controls */}
+          {/* <OrbitControls enableZoom={false} /> */}
+        </Canvas>
       </motion.div>
     </motion.section>
   );
